@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蓝鲸体育 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            color: #1e2a3a;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3rem;
+            width: 100%;
+        }
+
+        /* —— 标题层 —— */
+        .site-identity {
+            margin-bottom: 2rem;
+        }
+
+        .site-identity h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b1a2b;
+            margin-bottom: 0.2rem;
+        }
+
+        .site-identity .sub {
+            color: #5b6f87;
+            font-size: 0.95rem;
+            border-left: 3px solid #8aa4c0;
+            padding-left: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* —— 卡片目录 —— */
+        .index-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s ease, transform 0.15s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(30, 42, 58, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .card-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #6d859e;
+            background: #eef2f6;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #142433;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2f4055;
+            margin-bottom: 0.2rem;
+        }
+
+        .card .meta-note {
+            font-size: 0.85rem;
+            color: #6f859f;
+            margin-top: 0.2rem;
+            border-top: 1px dashed #dfe6ee;
+            padding-top: 0.6rem;
+        }
+
+        /* —— 提示区 —— */
+        .infobox {
+            background: #eaf0f9;
+            border-radius: 14px;
+            padding: 1.5rem 1.8rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .infobox svg {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        .infobox strong {
+            font-weight: 600;
+            color: #0b1a2b;
+        }
+
+        .infobox a {
+            color: #1a4b77;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            font-weight: 500;
+        }
+
+        .infobox a:hover {
+            color: #0a2b44;
+            text-decoration-thickness: 2px;
+        }
+
+        /* —— 相关区 —— */
+        .related-box {
+            margin-top: 2.8rem;
+            border-top: 1px solid #d8e0e9;
+            padding-top: 2rem;
+        }
+
+        .related-box h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2c4056;
+            letter-spacing: 0.01em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+        }
+
+        .topic-list li {
+            font-size: 0.9rem;
+            color: #345072;
+            background: #ffffff;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            border: 1px solid #d5dee8;
+            line-height: 1.8;
+        }
+
+        .topic-list li small {
+            opacity: 0.6;
+            margin-left: 0.2rem;
+            font-size: 0.75rem;
+        }
+
+        /* —— 页脚 —— */
+        .footnote {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: #7e8fa5;
+            border-top: 1px solid #dee6ef;
+            padding-top: 1.8rem;
+            text-align: left;
+        }
+
+        a {
+            color: #1a4b77;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        a:hover {
+            color: #092641;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.8rem 1rem 2.5rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .site-identity h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 网站身份 -->
+        <div class="site-identity">
+            <h1>蓝鲸体育</h1>
+            <div class="sub">一个关于体育内容与信息整合的知识库入口</div>
+        </div>
+
+        <!-- 目录感卡片区 -->
+        <div class="index-grid">
+            <div class="card">
+                <span class="card-label">说明</span>
+                <h2>这个站点收录了什么</h2>
+                <p>蓝鲸体育更像一个安静的资料侧写——它聚合了赛事动态、运动科普与实用工具索引。如果你希望快速判断这里是否包含你需要的板块，可以从下方卡片略过。</p>
+                <div class="meta-note">目前主要覆盖：球类、户外、体能训练、赛事规则等。</div>
+            </div>
+
+            <div class="card">
+                <span class="card-label">特点</span>
+                <h2>结构上的克制</h2>
+                <p>页面没有密集的推送流，也没有强运营 banner。内容以分类卡片、列表和短说明为主，适合想直接找到信息而非被推荐 feed 包裹的用户。</p>
+                <div class="meta-note">文字篇幅克制，排版留白较多，减少视觉过载。</div>
+            </div>
+
+            <div class="card">
+                <span class="card-label">场景</span>
+                <h2>你可能会在什么时候用到</h2>
+                <p>查某个运动的基本规则、了解装备常识、快速定位赛事时间表，或者只是想找一份简洁的运动知识清单——这里的设计偏向工具属性而非媒体属性。</p>
+                <div class="meta-note">页面加载轻量，适合移动端快速查阅。</div>
+            </div>
+        </div>
+
+        <!-- 提示区 + 内嵌链接 -->
+        <div class="infobox">
+            <strong>📘 提示</strong><br>
+            如果你之前听说过 <a href="https://cn-m-lanjingsports.com">蓝鲸体育</a> 但不确定它的内容边界，可以从上面的卡片入手，它们概括了主要信息类别。<br>
+            <span style="opacity:0.8; font-size:0.9rem;">另外，所有外部链接均会以新标签页形式打开，你可以放心浏览。</span>
+        </div>
+
+        <!-- 相关信息区 FAQ 摘要样式 -->
+        <div class="related-box">
+            <h3>📌 相关信息 · FAQ 摘要</h3>
+            <ul class="topic-list">
+                <li>运动分类 <small>球类 · 水上 · 格斗</small></li>
+                <li>规则速查 <small>足球 · 篮球 · 网球</small></li>
+                <li>装备指南 <small>跑鞋 · 护具 · 选材</small></li>
+                <li>赛事日历 <small>赛季提醒</small></li>
+                <li>术语小词典 <small>常用缩写</small></li>
+                <li>训练基础 <small>热身 · 恢复</small></li>
+            </ul>
+            <div style="margin-top: 1.2rem; font-size: 0.9rem; color: #354b62;">
+                以上只是部分目录示例，实际内容以 <a href="https://cn-m-lanjingsports.com" style="font-weight:500;">蓝鲸体育</a> 站内展示为准。页面结构会定期调整，但始终以简洁可读为目标。
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footnote">
+            <span>当前页面为知识库式索引，内容仅供参考，不构成专业建议。</span><br>
+            <span style="opacity:0.7;">· 有疑问可返回站点首页查看更多细节 ·</span>
+        </div>
+    </div>
+</body>
+</html>
